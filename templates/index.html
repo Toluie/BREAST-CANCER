@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Breast Cancer Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>🔬 Tumor Predictor</h2>
+        <p style="font-size: 11px; text-align: center; color: gray;">Educational Tool Only</p>
+        <form action="/predict" method="POST">
+            <label>Radius Mean:</label>
+            <input type="number" step="0.01" name="radius_mean" placeholder="e.g. 17.99" required>
+            <label>Texture Mean:</label>
+            <input type="number" step="0.01" name="texture_mean" placeholder="e.g. 10.38" required>
+            <label>Perimeter Mean:</label>
+            <input type="number" step="0.01" name="perimeter_mean" placeholder="e.g. 122.8" required>
+            <label>Area Mean:</label>
+            <input type="number" step="0.1" name="area_mean" placeholder="e.g. 1001.0" required>
+            <label>Smoothness Mean:</label>
+            <input type="number" step="0.0001" name="smoothness_mean" placeholder="e.g. 0.1184" required>
+            <button type="submit">Predict Diagnosis</button>
+        </form>
+        {% if prediction %}
+        <div class="result" style="background-color: {{ color }};">
+            <h3>Result: {{ prediction }}</h3>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
